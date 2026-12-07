@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Long-Tail Due Diligence Agent — Solana token memos, sourced</title>
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<header>
+  <h1>🦎 Long-Tail Due Diligence Agent</h1>
+  <p class="tagline">
+    Paste any Solana token mint address. Get a due-diligence memo where
+    <strong>every number names the API it came from</strong> — CoinGecko market data,
+    GeckoTerminal onchain pools, and raw Solana RPC account reads. No invented figures:
+    if a source fails, the memo says so.
+  </p>
+  <nav class="tabs">
+    <button id="tab-memo" class="tab active" type="button">Due-diligence memo</button>
+    <button id="tab-brief" class="tab" type="button">New-pool risk brief</button>
+  </nav>
+</header>
+
+<main>
+  <section id="view-memo">
+    <form id="memo-form">
+      <input id="address" type="text" spellcheck="false"
+             placeholder="Solana mint address, e.g. EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v" />
+      <button type="submit">Run due diligence</button>
+    </form>
+    <p class="examples">
+      Try:
+      <button class="ex" data-addr="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v" type="button">USDC (large)</button>
+      <button class="ex" data-addr="EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm" type="button">dogwifhat (mid)</button>
+      <button class="ex" data-addr="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263" type="button">Bonk</button>
+    </p>
+    <div id="memo-status" class="status"></div>
+    <article id="memo"></article>
+  </section>
+
+  <section id="view-brief" hidden>
+    <div class="brief-head">
+      <h2>Newest Solana pools — risk brief</h2>
+      <button id="brief-refresh" type="button">Load / refresh brief</button>
+    </div>
+    <div id="brief-status" class="status"></div>
+    <div id="brief"></div>
+  </section>
+</main>
+
+<footer>
+  <p>
+    Market &amp; onchain data powered by
+    <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a> and
+    <a href="https://www.geckoterminal.com" target="_blank" rel="noopener">GeckoTerminal</a>;
+    authority &amp; holder data read directly from Solana mainnet RPC.
+    Risk readouts are rule-based heuristics from the cited data — not financial advice.
+  </p>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
