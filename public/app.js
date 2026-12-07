@@ -162,3 +162,22 @@ function renderBrief(b) {
   }
   return html;
 }
+
+// ---------- Deep links ----------
+// ?address=<mint> pre-fills the form and runs the memo; ?tab=brief opens the
+// brief tab and loads it. Lets judges land directly on live output, e.g.
+//   /?address=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v
+//   /?tab=brief
+(function initFromQuery() {
+  const q = new URLSearchParams(location.search);
+  if (q.get("tab") === "brief") {
+    switchTab("brief");
+    loadBrief();
+    return;
+  }
+  const addr = (q.get("address") || "").trim();
+  if (addr) {
+    $("#address").value = addr;
+    $("#memo-form").requestSubmit();
+  }
+})();
