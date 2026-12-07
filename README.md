@@ -13,20 +13,23 @@ guessing. Built for the Superteam × CoinGecko "Long Tail" Hackathon,
 
 ## Screenshots
 
-<!-- SCREENSHOT PLACEHOLDERS — replace with real captures before submitting:
-     1. docs/screenshot-memo-usdc.png    — memo for an established asset (USDC):
-        verdict banner, contextualised authority flags, sourced figures.
-     2. docs/screenshot-memo-longtail.png — memo for a minutes-old long-tail
-        token: thin-liquidity / very-new-pool flags.
-     3. docs/screenshot-brief.png        — new-pool risk brief table.
-     4. docs/demo.gif (optional)         — paste address → memo renders. -->
+Captured from the live app running locally (keyless, public data only):
 
-| # | Shot | File |
-|---|---|---|
-| 1 | Memo — established asset (USDC) | `docs/screenshot-memo-usdc.png` *(placeholder — to capture)* |
-| 2 | Memo — fresh long-tail token | `docs/screenshot-memo-longtail.png` *(placeholder — to capture)* |
-| 3 | New-pool risk brief | `docs/screenshot-brief.png` *(placeholder — to capture)* |
-| 4 | Paste → memo (GIF, optional) | `docs/demo.gif` *(placeholder — to capture)* |
+**1. Memo — established asset (USDC): verdict Low, with the retained mint/freeze
+authorities shown as contextualised flags instead of scored risks.**
+
+![Memo for USDC — verdict banner, overview and market sections with per-figure sources](docs/screenshot-memo-usdc.png)
+
+**2. Memo — fresh long-tail token (a minutes-old pump.fun launch): verdict
+High; CoinGecko reports HTTP 404 (unlisted) and the memo says so instead of
+inventing market data.**
+
+![Memo for a fresh long-tail token — High verdict, explicit CoinGecko 404, on-chain authority read](docs/screenshot-memo-longtail.png)
+
+**3. New-pool risk brief: the 20 newest Solana pools with rule-based risk
+readouts.**
+
+![New-pool risk brief table](docs/screenshot-brief.png)
 
 ## Features — with honest status
 
@@ -78,6 +81,11 @@ npm start
 
 Open the page, paste a Solana mint address (or click an example), and read
 the memo. The new-pool brief is the second tab.
+
+Deep links land directly on live output — handy for a first look:
+
+- `http://localhost:4173/?address=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v` — memo for USDC
+- `http://localhost:4173/?tab=brief` — new-pool risk brief
 
 Self-test against live APIs (builds memos for USDC, dogwifhat and a long-tail
 token, plus the brief; writes JSON outputs to `test/`):
@@ -190,5 +198,6 @@ The agent only reads. It never holds keys, signs, or moves funds.
 ## Deployment
 
 Any Node host works: set `PORT`, optionally the env vars above, and run
-`npm start` (e.g. Render / Fly.io / Railway free tiers). No build step, no
-database; caches are in-memory.
+`npm start`. No build step, no database; caches are in-memory. (The free
+tiers of the large PaaS hosts increasingly ask for a credit card at signup;
+a small VPS or any host that runs a plain Node process works just as well.)
